@@ -39,8 +39,8 @@ import com.mhschmieder.fxgui.layout.SurfacesInformationPane;
 import com.mhschmieder.jcommons.text.TextUtilities;
 import com.mhschmieder.jpdfreport.PdfFonts;
 import com.mhschmieder.jpdfreport.PdfTools;
+import com.mhschmieder.jphysics.measure.DistanceConversion;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
-import com.mhschmieder.jphysics.measure.UnitConversion;
 import com.pdfjet.Align;
 import com.pdfjet.Cell;
 import com.pdfjet.Image;
@@ -154,20 +154,20 @@ public final class FxPdfJetExporter {
         distanceNumberFormat.setMaximumFractionDigits( precision );
 
         // Convert to User Units, as the report should follow those preferences.
-        final double xConverted = UnitConversion.convertDistance( region.getX(),
-                                                                  DistanceUnit.METERS,
-                                                                  distanceUnit );
-        final double yConverted = UnitConversion.convertDistance( region.getY(),
-                                                                  DistanceUnit.METERS,
-                                                                  distanceUnit );
+        final double xConverted = DistanceConversion.convertDistance( region.getX(),
+                                                                      DistanceUnit.METERS,
+                                                                      distanceUnit );
+        final double yConverted = DistanceConversion.convertDistance( region.getY(),
+                                                                      DistanceUnit.METERS,
+                                                                      distanceUnit );
         final double widthConverted
-                = UnitConversion.convertDistance( region.getWidth(),
-                                                  DistanceUnit.METERS,
-                                                  distanceUnit );
+                = DistanceConversion.convertDistance( region.getWidth(),
+                                                      DistanceUnit.METERS,
+                                                      distanceUnit );
         final double heightConverted
-                = UnitConversion.convertDistance( region.getHeight(),
-                                                  DistanceUnit.METERS,
-                                                  distanceUnit );
+                = DistanceConversion.convertDistance( region.getHeight(),
+                                                      DistanceUnit.METERS,
+                                                      distanceUnit );
 
         // Declare the Region Boundary column headers, then get the table.
         final String[] boundarySpanNames = new String[] { "EXTENTS" };
