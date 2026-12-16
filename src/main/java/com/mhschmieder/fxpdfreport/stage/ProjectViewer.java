@@ -61,6 +61,7 @@ import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.web.WebView;
 import javafx.stage.FileChooser.ExtensionFilter;
+import javafx.stage.Modality;
 
 /**
  * An HTML viewer that can export to a PDF file, usually serving as a project
@@ -137,14 +138,16 @@ public class ProjectViewer extends XStage {
                           final ExtensionFilter fileOpenExtensionFilterDefault,
                           final String fileSaveTitle,
                           final List< ExtensionFilter > fileSaveExtensionFilterAdditions,
-                          final ProductBranding productBranding,
+                          final ProductBranding pProductBranding,
                           final ClientProperties pClientProperties ) {
         // Always call the superclass constructor first!
-        super( title,
+        super( Modality.NONE,
+               title,
                windowKeyPrefix,
                true,
                true,
-               productBranding,
+               false,
+               pProductBranding,
                pClientProperties );
 
         _fileOpenTitle = fileOpenTitle;
@@ -376,8 +379,7 @@ public class ProjectViewer extends XStage {
         // NOTE: Use the on-line example to take file load status into account.
         fileOpen( this,
                   FileMode.OPEN,
-                  _fileOpenTitle,
-                  _defaultDirectory,
+                  _fileOpenTitle, defaultDirectory,
                   _fileOpenExtensionFilterAdditions,
                   _fileOpenExtensionFilterDefault,
                   false );
@@ -562,8 +564,7 @@ public class ProjectViewer extends XStage {
         final boolean fileSaved = fileSaveAs( this,
                                               FileMode.SAVE_CONVERTED,
                                               clientProperties,
-                                              _fileSaveTitle,
-                                              _defaultDirectory,
+                                              _fileSaveTitle, defaultDirectory,
                                               _fileSaveExtensionFilterAdditions,
                                               ExtensionFilters.PDF_EXTENSION_FILTER,
                                               pdfFile );
