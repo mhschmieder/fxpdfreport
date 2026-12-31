@@ -71,9 +71,9 @@ public final class PdfWriterTools {
             //  one.
             // TODO: Use A4 size instead, if Locale isn't US or Canada?
             // TODO: Pass this in as a parameter instead, and present in GUI?
-            final double pageWidth = FastMath.min( Paper.NA_LETTER.getWidth(),
+            final double pageWidth = StrictMath.min( Paper.NA_LETTER.getWidth(),
                                                    Paper.A4.getWidth() );
-            final double pageHeight = FastMath.min( Paper.NA_LETTER.getHeight(),
+            final double pageHeight = StrictMath.min( Paper.NA_LETTER.getHeight(),
                                                     Paper.A4.getHeight() );
             final java.awt.print.Paper paper = new java.awt.print.Paper();
             paper.setSize( pageWidth, pageHeight );
