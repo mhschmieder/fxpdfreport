@@ -32,7 +32,6 @@ package com.mhschmieder.fxpdfreport.util;
 
 import com.mhschmieder.jcommons.io.FileStatus;
 import com.qoppa.pdfWriter.PDFDocument;
-import org.apache.commons.math3.util.FastMath;
 
 import java.awt.print.PageFormat;
 import java.io.OutputStream;
