@@ -107,13 +107,14 @@ public class ProjectViewer extends XStage {
      */
     protected String jarRelativeXsltFilename;
 
-    public ProjectViewer( final String fileOpenTitle,
-                          final List< ExtensionFilter > fileOpenExtensionFilterAdditions,
-                          final ExtensionFilter fileOpenExtensionFilterDefault,
-                          final String fileSaveTitle,
-                          final List< ExtensionFilter > fileSaveExtensionFilterAdditions,
-                          final ProductBranding productBranding,
-                          final ClientProperties pClientProperties ) {
+    public ProjectViewer(
+            final String fileOpenTitle,
+            final List< ExtensionFilter > fileOpenExtensionFilterAdditions,
+            final ExtensionFilter fileOpenExtensionFilterDefault,
+            final String fileSaveTitle,
+            final List< ExtensionFilter > fileSaveExtensionFilterAdditions,
+            final ProductBranding productBranding,
+            final ClientProperties pClientProperties ) {
         this( "Project Viewer",
               "projectViewer",
               "/icons/graphicRating/Project16.png",
@@ -128,18 +129,19 @@ public class ProjectViewer extends XStage {
               pClientProperties );
     }
 
-    public ProjectViewer( final String title,
-                          final String windowKeyPrefix,
-                          final String jarRelativeIconFilename,
-                          final double preferredWidth,
-                          final double preferredHeight,
-                          final String fileOpenTitle,
-                          final List< ExtensionFilter > fileOpenExtensionFilterAdditions,
-                          final ExtensionFilter fileOpenExtensionFilterDefault,
-                          final String fileSaveTitle,
-                          final List< ExtensionFilter > fileSaveExtensionFilterAdditions,
-                          final ProductBranding pProductBranding,
-                          final ClientProperties pClientProperties ) {
+    public ProjectViewer(
+            final String title,
+            final String windowKeyPrefix,
+            final String jarRelativeIconFilename,
+            final double preferredWidth,
+            final double preferredHeight,
+            final String fileOpenTitle,
+            final List< ExtensionFilter > fileOpenExtensionFilterAdditions,
+            final ExtensionFilter fileOpenExtensionFilterDefault,
+            final String fileSaveTitle,
+            final List< ExtensionFilter > fileSaveExtensionFilterAdditions,
+            final ProductBranding pProductBranding,
+            final ClientProperties pClientProperties ) {
         // Always call the superclass constructor first!
         super( Modality.NONE,
                title,
@@ -194,26 +196,33 @@ public class ProjectViewer extends XStage {
         _toolBar._navigationButtons._forwardButton.setDisable( true );
 
         // Load the event handler for the File Open Button.
-        _toolBar._fileActionButtons._fileOpenButton.setOnAction( evt -> doFileOpen() );
+        _toolBar._fileActionButtons._fileOpenButton.setOnAction(
+                evt -> doFileOpen() );
 
         // Load the event handler for the File Save As Button.
-        _toolBar._fileActionButtons._fileSaveAsButton.setOnAction( evt -> doFileSaveAs() );
+        _toolBar._fileActionButtons._fileSaveAsButton.setOnAction(
+                evt -> doFileSaveAs() );
 
         // Load the event handler for the File Page Setup Button.
-        _toolBar._fileActionButtons._filePrintButton.setOnAction( evt -> doPageSetup() );
+        _toolBar._fileActionButtons._filePrintButton.setOnAction(
+                evt -> doPageSetup() );
 
         // Load the event handler for the File Print Button.
-        _toolBar._fileActionButtons._filePrintButton.setOnAction( evt -> doPrint() );
+        _toolBar._fileActionButtons._filePrintButton.setOnAction(
+                evt -> doPrint() );
 
         // Load the event handler for the Navigate Back Button.
-        _toolBar._navigationButtons._backButton.setOnAction( evt -> doNavigateBack() );
+        _toolBar._navigationButtons._backButton.setOnAction(
+                evt -> doNavigateBack() );
 
         // Load the event handler for the Navigate Forward Button.
-        _toolBar._navigationButtons._forwardButton.setOnAction( evt -> doNavigateForward() );
+        _toolBar._navigationButtons._forwardButton.setOnAction(
+                evt -> doNavigateForward() );
 
         // Detect the ENTER key while the File Open Button has focus, and use it
         // to trigger its action (standard expected behavior).
-        _toolBar._fileActionButtons._fileOpenButton.setOnKeyReleased( keyEvent -> {
+        _toolBar._fileActionButtons._fileOpenButton.setOnKeyReleased(
+                keyEvent -> {
             final KeyCombination keyCombo
                     = new KeyCodeCombination( KeyCode.ENTER );
             if ( keyCombo.match( keyEvent ) ) {
@@ -228,7 +237,8 @@ public class ProjectViewer extends XStage {
 
         // Detect the ENTER key while the File Save As Button has focus, and use
         // it to trigger its action (standard expected behavior).
-        _toolBar._fileActionButtons._fileSaveAsButton.setOnKeyReleased( keyEvent -> {
+        _toolBar._fileActionButtons._fileSaveAsButton.setOnKeyReleased(
+                keyEvent -> {
             final KeyCombination keyCombo
                     = new KeyCodeCombination( KeyCode.ENTER );
             if ( keyCombo.match( keyEvent ) ) {
@@ -259,7 +269,8 @@ public class ProjectViewer extends XStage {
 
         // Detect the ENTER key while the File Print Button has focus, and use
         // it to trigger its action (standard expected behavior).
-        _toolBar._fileActionButtons._filePrintButton.setOnKeyReleased( keyEvent -> {
+        _toolBar._fileActionButtons._filePrintButton.setOnKeyReleased(
+                keyEvent -> {
             final KeyCombination keyCombo
                     = new KeyCodeCombination( KeyCode.ENTER );
             if ( keyCombo.match( keyEvent ) ) {
@@ -318,7 +329,8 @@ public class ProjectViewer extends XStage {
      * @param pJarRelativeXsltFilename the JAR-relative resource to use for
      *                                 transforming XML files into HTML
      */
-    public final void setJarRelativeXsltFilename( final String pJarRelativeXsltFilename ) {
+    public final void setJarRelativeXsltFilename(
+            final String pJarRelativeXsltFilename ) {
         jarRelativeXsltFilename = pJarRelativeXsltFilename;
     }
 
@@ -330,25 +342,25 @@ public class ProjectViewer extends XStage {
         final StringBuilder htmlBuffer = new StringBuilder( 1024 );
 
         // Open the file.
+        final String filename = file.getName();
+        final String filenameLowerCase = filename.toLowerCase( Locale.ROOT );
         try {
-            final String fileName = file.getName();
-            final String fileNameCaseInsensitive
-                    = fileName.toLowerCase( Locale.ENGLISH );
-            if ( FilenameUtils.isExtension( fileNameCaseInsensitive, "xml" )
-                 || FilenameUtils.isExtension( fileNameCaseInsensitive,
+            if ( FilenameUtils.isExtension( filenameLowerCase, "xml" )
+                 || FilenameUtils.isExtension( filenameLowerCase,
                                                "zip" ) ) {
                 // Load the data into HTML from an XML or ZIP file.
                 // TODO: Query the schema type and switch on the method?
-                final boolean fileOpened = XmlUtilities.convertXmlToHtml( file,
-                                                                          htmlBuffer,
-                                                                          jarRelativeXsltFilename );
+                final boolean fileOpened = XmlUtilities.convertXmlToHtml(
+                        file,
+                        htmlBuffer,
+                        jarRelativeXsltFilename );
                 if ( !fileOpened ) {
                     return FileStatus.READ_ERROR;
                 }
             }
-            else if ( FilenameUtils.isExtension( fileNameCaseInsensitive,
+            else if ( FilenameUtils.isExtension( filenameLowerCase,
                                                  "html" )
-                      || FilenameUtils.isExtension( fileNameCaseInsensitive,
+                      || FilenameUtils.isExtension( filenameLowerCase,
                                                     "htm" ) ) {
                 // Load the data from an HTML file.
                 final boolean fileOpened = IoUtilities.loadIntoStringBuilder(
@@ -395,14 +407,13 @@ public class ProjectViewer extends XStage {
 
         // TODO: Switch these and others to Apache Commons I/O library, which
         //  has a SuffixFileFilter with accept() methods.
-        final String fileName = file.getName();
-        final String fileNameCaseInsensitive
-                = fileName.toLowerCase( Locale.ENGLISH );
+        final String filename = file.getName();
+        final String filenameLowerCase = filename.toLowerCase( Locale.ROOT );
         try {
             final String htmlBuffer = _htmlBuffers.get( _currentPageIndex )
                                                   .toString();
 
-            if ( FilenameUtils.isExtension( fileNameCaseInsensitive, "pdf" ) ) {
+            if ( FilenameUtils.isExtension( filenameLowerCase, "pdf" ) ) {
                 if ( FileMode.SAVE_CONVERTED.equals( msliFileMode ) ) {
                     // Chain a BufferedOutputStream to a FileOutputStream, for
                     // better performance and to guarantee platform-independence
@@ -422,9 +433,9 @@ public class ProjectViewer extends XStage {
                     }
                 }
             }
-            else if ( FilenameUtils.isExtension( fileNameCaseInsensitive,
+            else if ( FilenameUtils.isExtension( filenameLowerCase,
                                                  "html" )
-                      || FilenameUtils.isExtension( fileNameCaseInsensitive,
+                      || FilenameUtils.isExtension( filenameLowerCase,
                                                     "htm" ) ) {
                 if ( FileMode.SAVE_CONVERTED.equals( msliFileMode ) ) {
                     // Export the Converted Project to an HTML file using a File
